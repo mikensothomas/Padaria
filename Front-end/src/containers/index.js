@@ -1,0 +1,5 @@
+export * from './carinho'
+export * from './home'
+export * from './login'
+export * from './menu'
+export * from './register'
