@@ -20,9 +20,13 @@ export function HeaderBurguer() {
         <>
             <MainMenu>
                 <Menutwo>
-                    <p onClick={() => navigate("/home")}>Home</p>
+                    <p onClick={() =>  navigate("/home")}>Home</p>
                     <span></span>
                     <p onClick={() => navigate("/cardapio")}>Cardapio</p>
+                    <span></span>
+                    <p onClick={() => navigate("/")}>P página</p>
+                    <span></span>
+                    <p onClick={() => navigate("/admin/orders")}>Orders</p>
                 </Menutwo>
                 <MenuTree>
                     <User size={25} />

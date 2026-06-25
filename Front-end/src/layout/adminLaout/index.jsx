@@ -1,7 +1,7 @@
 import { Navigate, Outlet } from "react-router";
 import { SideNavAdmin } from "../../components/SideNaveAdmin";
 import { Container } from "./styles";
-import { Footer } from "../../components";
+import { Footer, HeaderBurguer } from "../../components";
 
 export function AdminLayout() {
     const { admin: isAdimin } = JSON.parse(
@@ -11,6 +11,7 @@ export function AdminLayout() {
     return isAdimin ?
         (
             <>
+                <HeaderBurguer />
                 <Container>
                     <SideNavAdmin />
                     <main>

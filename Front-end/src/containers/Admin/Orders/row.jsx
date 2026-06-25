@@ -17,37 +17,27 @@ import { orderStatusOptions } from './orderStatus';
 import api from '../../../services';
 
 export function Row({ row, orders, setOrders }) {
-  // const [open, setOpen] = useState(false);
-
-  // async function newStatsOrder(id, status) {
-
-  //   await api.put(`updateOrders/${id}/status`, { status })
-  //   const newOreder = orders.map(order => order.id === id ? { ...order, status } : order,)
-  //   setOrders(newOreder)
-  //     .then(response => console.log("✅ Pedido atualizado com sucesso:", response))
-  //     .catch(error => console.error("❌ Erro ao atualizar pedido:", error));
-  // }
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
 
-async function newStatsOrder(id, status) {
-  try {
-    setLoading(true)
-    const response = await api.put(`updateOrders/${id}/status`, { status });
-    
-    const newOrder = orders.map(order => 
-      order.id === id ? { ...order, status } : order
-    );
+  async function newStatsOrder(id, status) {
+    try {
+      setLoading(true)
+      const response = await api.put(`updateOrders/${id}/status`, { status });
 
-    setOrders(newOrder);
-    
-    console.log("✅ Pedido atualizado com sucesso:", response.data);
-  } catch (error) {
-    console.error("❌ Erro ao atualizar pedido:", error.response?.data || error.message);
-  } finally {
-    loading(false)
+      const newOrder = orders.map(order =>
+        order.id === id ? { ...order, status } : order
+      );
+
+      setOrders(newOrder);
+
+      console.log("✅ Pedido atualizado com sucesso:", response.data);
+    } catch (error) {
+      console.error("❌ Erro ao atualizar pedido:", error.response?.data || error.message);
+    } finally {
+      setLoading(false)
+    }
   }
-}
 
 
 
@@ -72,7 +62,7 @@ async function newStatsOrder(id, status) {
             placeholder="Status"
             defaultValue={orderStatusOptions.find((status) => status.value === row.status || null)}
             onChange={status => newStatsOrder(row.orderId, status.value)}
-            setLoading={loading}
+            isLoading={loading}
             menuPortalTarget={document.body}
           />
 
@@ -99,7 +89,10 @@ async function newStatsOrder(id, status) {
                     row.products.map((product) => (
                       <TableRow key={product.id}>
                         <TableCell>
-                          {product.quantity ?? row.quantity?.[product.id]}
+                          {
+                            product.quantity ||
+                            (row.productsQuantity && row.productsQuantity[product.id])
+                          }
                         </TableCell>
                         <TableCell>{product.name}</TableCell>
                         <TableCell>{product.category?.name}</TableCell>
@@ -135,46 +128,33 @@ Row.propTypes = {
     orderId: PropTypes.number.isRequired,
     name: PropTypes.string.isRequired,
     date: PropTypes.string.isRequired,
+    status: PropTypes.string.isRequired,
+
+    productsQuantity: PropTypes.objectOf(
+      PropTypes.number
+    ),
+
     products: PropTypes.arrayOf(
       PropTypes.shape({
         id: PropTypes.number.isRequired,
-        category: PropTypes.shape({
-          name: PropTypes.string
-        }),
         name: PropTypes.string,
         price: PropTypes.number,
         quantity: PropTypes.number,
         path: PropTypes.string,
+
+        category: PropTypes.shape({
+          name: PropTypes.string,
+        }),
       })
     ).isRequired,
-    productsQuantity: PropTypes.objectOf(PropTypes.number),
-    status: PropTypes.string.isRequired,
   }).isRequired,
-  orders: PropTypes.array.isRequired,
+
+  orders: PropTypes.arrayOf(
+    PropTypes.shape({
+      id: PropTypes.number,
+      status: PropTypes.string,
+    })
+  ).isRequired,
+
   setOrders: PropTypes.func.isRequired,
-};
-
-
-// Row.propTypes = {
-//   row: PropTypes.shape({
-//     orders: PropTypes.array.isRequired,
-//     setOrders: PropTypes.func.isRequired,
-//     orderId: PropTypes.number.isRequired,
-//     name: PropTypes.string.isRequired,
-//     date: PropTypes.string.isRequired,
-//     products: PropTypes.arrayOf(
-//       PropTypes.shape({
-//         id: PropTypes.number.isRequired,
-//         category: PropTypes.shape({
-//           name: PropTypes.string
-//         }),
-//         name: PropTypes.string,
-//         price: PropTypes.number,
-//         quantity: PropTypes.number,
-//         path: PropTypes.string,
-//       })
-//     ).isRequired,
-//     productsQuantity: PropTypes.objectOf(PropTypes.number),
-//     status: PropTypes.string.isRequired,
-//   }).isRequired,
-// };
+}

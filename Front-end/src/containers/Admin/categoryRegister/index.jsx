@@ -73,7 +73,7 @@ export function CategoryRegister() {
           />
           <span>{errors?.path?.message}</span>
 
-          <Button type="submit">Cadastrar Categoria</Button>
+          <Button type="submit">Cadastrar</Button>
         </form>
       </ContainerForm>
     </Container>

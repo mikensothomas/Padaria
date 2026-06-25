@@ -7,7 +7,7 @@ import { Elements } from '@stripe/react-stripe-js'
 import stripePromise from './config/stripeConfig.js'
 import { ThemeProvider } from 'styled-components'
 import { standardTheme } from "./styles/theme/standard.js"
-import { BrowserRouter } from 'react-router'
+import { BrowserRouter } from 'react-router-dom'
 import { Router } from './routes/index.jsx'
 
 createRoot(document.getElementById('root')).render(
@@ -23,5 +23,5 @@ createRoot(document.getElementById('root')).render(
         <ToastContainer autoClose={4000} />
       </AppProvider>
     </ThemeProvider>
-  </StrictMode>,
+  </StrictMode>
 )
